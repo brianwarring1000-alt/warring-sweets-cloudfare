@@ -1,36 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Warring Sweets and Party Decor | Homemade Sweets &amp; Party Decor</title>
-  <meta
-    name="description"
-    content="Family-run homemade cakes, cupcakes, and custom party decor. Order sweets, decor, or bundle both and save 15% with Warring Sweets and Party Decor."
-  />
+  <title>Owner Portal | Warring Sweets and Party Decor</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="/images/logo.png" />
 
-  <!-- Favicon & Social Preview -->
-  <link rel="icon" type="image/png" href="images/logo.png" />
-  <link rel="apple-touch-icon" href="images/logo.png" />
-  <link rel="canonical" href="https://warringsweetsandpartydecor.com/" />
-  <meta property="og:title" content="Warring Sweets and Party Decor" />
-  <meta
-    property="og:description"
-    content="Homemade Sweets &amp; Party Decor — from custom themed cakes and cupcakes to complete celebration setups. Bundle &amp; save 15%."
-  />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://warringsweetsandpartydecor.com/" />
-  <meta property="og:image" content="https://warringsweetsandpartydecor.com/images/logo.png" />
-
-  <!-- Google Fonts: Playfair Display & Lora -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
     rel="stylesheet"
   />
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -53,1293 +35,527 @@
             serif: ['"Playfair Display"', 'Georgia', 'serif'],
             body: ['"Lora"', 'Georgia', 'serif'],
           },
-          boxShadow: {
-            warm: '0 16px 38px -12px rgba(67, 45, 35, 0.22)',
-            pop: '0 12px 28px -8px rgba(211, 0, 246, 0.3)',
-          },
         },
       },
     };
   </script>
-
-  <style>
-    body {
-      background-color: #fdf6ec;
-      color: #5c4033;
-      font-family: 'Lora', Georgia, serif;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, h4, .font-heading {
-      font-family: 'Playfair Display', Georgia, serif;
-    }
-
-    .hero-gradient {
-      background: linear-gradient(135deg, #d300f6 0%, #9e00ba 50%, #5c4033 100%);
-    }
-
-    .confetti-dots {
-      background-image:
-        radial-gradient(#d300f6 1.5px, transparent 1.5px),
-        radial-gradient(#99d1a3 2px, transparent 2px),
-        radial-gradient(#fdf6ec 1.5px, transparent 1.5px);
-      background-size: 48px 48px;
-      background-position: 0 0, 18px 24px, 34px 10px;
-    }
-
-    .scallop-top-mint {
-      background-image: radial-gradient(circle at 14px 14px, #99d1a3 14px, transparent 15px);
-      background-size: 28px 14px;
-      height: 14px;
-    }
-
-    .scallop-top-vanilla {
-      background-image: radial-gradient(circle at 14px 14px, #fdf6ec 14px, transparent 15px);
-      background-size: 28px 14px;
-      height: 14px;
-    }
-
-    .scallop-top-cocoa {
-      background-image: radial-gradient(circle at 14px 14px, #5c4033 14px, transparent 15px);
-      background-size: 28px 14px;
-      height: 14px;
-    }
-
-    .bunting-strip {
-      height: 14px;
-      background: repeating-linear-gradient(
-        90deg,
-        #d300f6 0px,
-        #d300f6 18px,
-        #99d1a3 18px,
-        #99d1a3 36px,
-        #fdf6ec 36px,
-        #fdf6ec 54px,
-        #5c4033 54px,
-        #5c4033 72px
-      );
-      clip-path: polygon(
-        0% 0%, 100% 0%, 100% 10%,
-        98% 100%, 96% 10%, 94% 100%, 92% 10%, 90% 100%, 88% 10%, 86% 100%, 84% 10%, 82% 100%, 80% 10%,
-        78% 100%, 76% 10%, 74% 100%, 72% 10%, 70% 100%, 68% 10%, 66% 100%, 64% 10%, 62% 100%, 60% 10%,
-        58% 100%, 56% 10%, 54% 100%, 52% 10%, 50% 100%, 48% 10%, 46% 100%, 44% 10%, 42% 100%, 40% 10%,
-        38% 100%, 36% 10%, 34% 100%, 32% 10%, 30% 100%, 28% 10%, 26% 100%, 24% 10%, 22% 100%, 20% 10%,
-        18% 100%, 16% 10%, 14% 100%, 12% 10%, 10% 100%, 8% 10%, 6% 100%, 4% 10%, 2% 100%, 0% 10%
-      );
-    }
-
-    .brand-logo {
-      object-fit: contain;
-      display: block;
-    }
-
-    .carousel-track {
-      display: flex;
-      gap: 1.5rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      padding-bottom: 0.75rem;
-      scrollbar-width: none;
-    }
-
-    .carousel-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .carousel-slide {
-      flex: 0 0 85%;
-      scroll-snap-align: start;
-    }
-
-    @media (min-width: 640px) {
-      .carousel-slide {
-        flex: 0 0 calc(50% - 0.75rem);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .carousel-slide {
-        flex: 0 0 calc(33.333% - 1rem);
-      }
-    }
-
-    /* Top Scroll Progress Bar (matching Warring Digital Solutions) */
-    .scroll-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3.5px;
-      width: 0%;
-      z-index: 100;
-      background: linear-gradient(90deg, #D300F6, #99D1A3, #FDF6EC);
-      pointer-events: none;
-      transition: width 0.08s linear;
-    }
-
-    /* Pulsing Hero Eyebrow Dot */
-    @keyframes pulseDot {
-      0%, 100% { box-shadow: 0 0 0 3px rgba(211, 0, 246, 0.28); }
-      50% { box-shadow: 0 0 0 8px rgba(211, 0, 246, 0.06); }
-    }
-    .eyebrow-dot {
-      animation: pulseDot 2.6s ease-in-out infinite;
-    }
-
-    /* Hero Entrance & Subtle Float */
-    @keyframes heroFadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .hero-enter {
-      animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .hero-enter-delay {
-      animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
-    }
-
-    /* Tasteful Scroll-Reveal Animations with Stagger */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
-    .reveal.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Interactive Gallery Card Hover Overlay */
-    .gallery-shot-hover {
-      position: absolute;
-      inset: 0;
-      background: rgba(67, 45, 35, 0.38);
-      display: grid;
-      place-items: center;
-      opacity: 0;
-      transition: opacity 0.22s ease;
-      backdrop-filter: blur(2px);
-    }
-    .gallery-card:hover .gallery-shot-hover {
-      opacity: 1;
-    }
-    .gallery-shot-cta {
-      background: #FDF6EC;
-      color: #5C4033;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 18px;
-      border-radius: 999px;
-      border: 2px solid #99D1A3;
-      box-shadow: 0 10px 24px rgba(67, 45, 35, 0.35);
-      transform: translateY(8px);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .gallery-card:hover .gallery-shot-cta {
-      transform: translateY(0);
-    }
-
-    /* Tactile Card Lift */
-    .lift-card {
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
-    }
-    .lift-card:hover {
-      transform: translateY(-4px);
-    }
-
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .animate-modal {
-      animation: modalIn 0.25s ease-out forwards;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal, .hero-enter, .hero-enter-delay {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-        animation: none !important;
-      }
-      .eyebrow-dot { animation: none !important; }
-    }
-  </style>
 </head>
-<body class="bg-vanilla text-cocoa antialiased selection:bg-purple/25 selection:text-cocoa">
+<body class="bg-vanilla text-cocoa font-body min-h-screen antialiased">
 
-  <!-- Top Scroll Progress Bar -->
-  <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
-
-  <!-- Top Celebration Strip -->
-  <div class="w-full h-2 bg-gradient-to-r from-purple via-mint to-cocoa"></div>
-
-  <!-- ===================================================================== -->
-  <!-- 1. STICKY NAVIGATION BAR                                              -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 w-full bg-cocoa text-vanilla border-b-4 border-mint shadow-lg">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
-          <div class="w-12 h-12 rounded-2xl bg-white p-0.5 border-2 border-mint shadow-sm flex items-center justify-center overflow-hidden shrink-0 transition-transform duration-200 group-hover:scale-105">
-            <img
-              src="images/logo.png"
-              alt="Warring Sweets and Party Decor Logo"
-              class="brand-logo w-full h-full"
-            />
-          </div>
-          <div class="leading-tight">
-            <span class="block font-serif text-lg sm:text-xl font-bold text-vanilla tracking-tight">Warring Sweets</span>
-            <span class="block text-xs italic text-mint font-medium">and Party Decor</span>
-          </div>
+  <!-- Top Bar -->
+  <header class="bg-cocoa text-vanilla border-b-4 border-mint shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-white p-0.5 border-2 border-mint overflow-hidden shrink-0">
+          <img src="/images/logo.png" alt="Logo" class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <h1 class="font-serif text-lg sm:text-xl font-bold leading-tight">Owner Photo &amp; Inquiry Portal</h1>
+          <p class="text-xs text-mint">Warring Sweets and Party Decor</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/" class="px-4 py-2 rounded-full bg-mint text-cocoa text-xs sm:text-sm font-bold hover:bg-vanilla transition-colors">
+          View Live Site
         </a>
-
-        <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
-          <a href="#our-story" class="text-vanilla hover:text-mint transition-colors">Our Story</a>
-          <a href="#offerings" class="text-vanilla hover:text-mint transition-colors">Sweets &amp; Decor</a>
-          <a href="#packages" class="text-vanilla hover:text-mint transition-colors">Packages</a>
-          <a href="#gallery" class="text-vanilla hover:text-mint transition-colors">Gallery</a>
-          <a href="#contact" class="ml-1 inline-flex items-center px-5 py-2.5 rounded-full bg-purple text-white font-bold shadow-pop hover:bg-purple-deep border-2 border-vanilla/80 transition-all">
-            Contact / Request
-          </a>
-        </nav>
-
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl border-2 border-mint bg-cocoa-dark text-vanilla hover:bg-mint hover:text-cocoa transition-colors">
-          <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+        <button id="logout-btn" type="button" class="hidden px-4 py-2 rounded-full bg-cocoa-dark border border-vanilla/40 text-vanilla text-xs sm:text-sm font-bold hover:bg-purple transition-colors">
+          Sign Out
         </button>
       </div>
     </div>
-
-    <div id="mobile-menu" class="hidden md:hidden border-t-2 border-mint/40 bg-cocoa-dark px-4 pt-3 pb-5 space-y-2 shadow-xl">
-      <a href="#our-story" class="mobile-nav-link block px-4 py-3 rounded-xl text-vanilla hover:bg-mint hover:text-cocoa font-semibold transition-colors">Our Story</a>
-      <a href="#offerings" class="mobile-nav-link block px-4 py-3 rounded-xl text-vanilla hover:bg-mint hover:text-cocoa font-semibold transition-colors">Sweets &amp; Decor</a>
-      <a href="#packages" class="mobile-nav-link block px-4 py-3 rounded-xl text-vanilla hover:bg-mint hover:text-cocoa font-semibold transition-colors">Packages</a>
-      <a href="#gallery" class="mobile-nav-link block px-4 py-3 rounded-xl text-vanilla hover:bg-mint hover:text-cocoa font-semibold transition-colors">Gallery</a>
-      <a href="#contact" class="mobile-nav-link block text-center mt-2 px-5 py-3 rounded-full bg-purple text-white font-bold border-2 border-vanilla/80">Contact / Request</a>
-    </div>
   </header>
 
-  <main id="top">
-    <!-- ===================================================================== -->
-    <!-- 2. HERO SECTION                                                       -->
-    <!-- ===================================================================== -->
-    <section class="relative hero-gradient text-vanilla overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-28">
-      <div class="pointer-events-none absolute inset-0 confetti-dots opacity-20"></div>
-      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-mint/30 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-purple/40 blur-3xl"></div>
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-5 py-3 rounded-2xl bg-cocoa text-vanilla font-bold text-sm border-2 border-mint shadow-xl"></div>
 
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div class="lg:col-span-7 text-center lg:text-left hero-enter">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-mint text-cocoa text-xs sm:text-sm font-bold mb-6 shadow-md">
-              <span class="eyebrow-dot w-2.5 h-2.5 rounded-full bg-purple"></span>
-              Family-Run Bakery &amp; Party Styling
-            </span>
-
-            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-vanilla leading-[1.12] tracking-tight mb-6 drop-shadow-sm">
-              Homemade Sweets &amp; Party Decor
-            </h1>
-
-            <p class="text-base sm:text-lg text-vanilla/95 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-9">
-              Family-run creations crafted with care — from frosted cakes and cupcakes to complete celebration setups.
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-              <a href="#packages" class="w-full sm:w-auto px-8 py-4 rounded-full bg-purple text-white font-bold text-sm sm:text-base border-2 border-vanilla shadow-pop hover:bg-purple-deep transition-all">
-                View Packages &amp; Save
-              </a>
-              <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-full bg-mint text-cocoa font-bold text-sm sm:text-base border-2 border-cocoa shadow-lg hover:bg-vanilla transition-all">
-                Request Services
-              </a>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 hero-enter-delay">
-            <div class="lift-card relative mx-auto max-w-md rounded-3xl bg-vanilla p-6 sm:p-8 border-4 border-mint shadow-warm text-center">
-              <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full bg-purple text-white text-xs font-bold tracking-wide uppercase shadow-md whitespace-nowrap border-2 border-vanilla">
-                Bundle &amp; Save 15%
-              </div>
-
-              <div class="mx-auto my-3 w-full max-w-[300px] aspect-square rounded-2xl bg-white border-2 border-mint/60 flex items-center justify-center p-2 overflow-hidden shadow-inner">
-                <img
-                  src="images/logo.png"
-                  alt="Warring Sweets and Party Decor Logo"
-                  class="brand-logo w-full h-full"
-                />
-              </div>
-
-              <div class="mt-4 flex flex-wrap items-center justify-center gap-2 pt-4 border-t-2 border-mint/60 text-xs font-bold text-cocoa">
-                <span class="px-3 py-1 rounded-full bg-mint-soft text-cocoa">Sweets Only</span>
-                <span class="px-3 py-1 rounded-full bg-purple-soft text-purple-deep">Decor Only</span>
-                <span class="px-3 py-1 rounded-full bg-vanilla-dark text-cocoa">Full Bundle (-15%)</span>
-              </div>
-            </div>
-          </div>
+  <main class="max-w-5xl mx-auto px-4 py-10">
+    <!-- LOGIN CARD -->
+    <section id="login-view" class="max-w-md mx-auto bg-white rounded-3xl border-4 border-cocoa p-8 shadow-xl">
+      <h2 class="font-serif text-2xl font-extrabold text-cocoa mb-2">Owner Sign In</h2>
+      <p class="text-sm text-cocoa-light mb-6">
+        Enter your owner password to upload cake &amp; decor photos or view customer inquiries.
+      </p>
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="admin-password" class="block text-sm font-bold mb-1.5">Owner Password</label>
+          <input
+            id="admin-password"
+            type="password"
+            required
+            placeholder="Enter ADMIN_PASSWORD"
+            class="w-full px-4 py-3 rounded-xl bg-vanilla border-2 border-cocoa/30 focus:outline-none focus:border-purple"
+          />
         </div>
-      </div>
+        <p id="login-error" class="hidden text-sm font-bold text-red-700 bg-red-50 border border-red-300 rounded-xl p-3"></p>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-purple text-white font-extrabold border-2 border-cocoa hover:bg-purple-deep transition-all">
+          Unlock Portal
+        </button>
+      </form>
     </section>
 
-    <div class="w-full hero-gradient">
-      <div class="scallop-top-mint"></div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- OUR STORY SECTION                                                     -->
-    <!-- ===================================================================== -->
-    <section id="our-story" class="bg-mint py-16 sm:py-20">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal-target bg-vanilla rounded-3xl p-8 sm:p-12 border-4 border-cocoa shadow-warm text-center">
-          <span class="inline-block px-4 py-1 rounded-full bg-cocoa text-vanilla text-xs uppercase tracking-[0.2em] font-bold mb-3">
-            Our Story
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-cocoa mb-5">
-            Warmly Made for Every Gathering
-          </h2>
-          <p class="text-cocoa leading-relaxed max-w-3xl mx-auto text-[15.5px] sm:text-base">
-            <strong>Warring Sweets and Party Decor</strong> started in our family kitchen with a love for homemade desserts and joyful, put-together celebrations. Whether you need a single birthday cake, custom balloon garlands for your venue, or the full sweets-and-decor bundle at <strong>15% off</strong>, we handle the details with care so you can simply enjoy your guests.
-          </p>
-        </div>
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboard-view" class="hidden space-y-8">
+      <!-- Main Tabs -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" data-main-tab="photos" class="main-tab-btn px-6 py-2.5 rounded-full font-bold text-sm border-2 border-cocoa bg-purple text-white">
+          Gallery Photos
+        </button>
+        <button type="button" data-main-tab="inquiries" class="main-tab-btn px-6 py-2.5 rounded-full font-bold text-sm border-2 border-cocoa bg-mint-soft text-cocoa hover:bg-mint">
+          Customer Inquiries <span id="inquiry-count" class="ml-1 px-2 py-0.5 rounded-full bg-cocoa text-vanilla text-xs">0</span>
+        </button>
       </div>
-    </section>
 
-    <div class="w-full bg-mint">
-      <div class="bunting-strip"></div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- 3. OFFERINGS: SWEETS ONLY & PARTY DECOR ONLY                          -->
-    <!-- ===================================================================== -->
-    <section id="offerings" class="py-16 sm:py-24 bg-vanilla">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-          <span class="inline-block px-4 py-1 rounded-full bg-purple-soft text-purple-deep border border-purple/30 text-xs uppercase tracking-[0.2em] font-bold mb-3">
-            Three Ways to Order
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-cocoa mb-3">
-            Order Sweets, Decor, or Bundle &amp; Save
-          </h2>
-          <p class="text-sm sm:text-base text-cocoa-light">
-            Pick exactly what your party needs a la carte below — or scroll to our combined full packages for <strong>15% off</strong>.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div class="reveal-target lift-card rounded-3xl bg-white border-4 border-cocoa p-8 shadow-warm flex flex-col">
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="px-4 py-1 rounded-full bg-purple text-white text-xs font-extrabold uppercase tracking-wider">Option 1</span>
-              <span class="text-3xl" aria-hidden="true">🧁</span>
-            </div>
-            <h3 class="font-serif text-3xl font-extrabold text-cocoa mb-2">Sweets Only</h3>
-            <p class="text-sm text-cocoa-light mb-6">
-              Small-batch, homemade treats baked fresh to match your party colors and flavor favorites.
-            </p>
-            <ul class="space-y-3 text-sm sm:text-base text-cocoa font-medium mb-8 flex-1">
-              <li class="border-b border-vanilla-dark pb-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span>Custom Cupcakes (1 Dozen)</span>
-                  <span class="font-serif font-bold text-purple-deep whitespace-nowrap">Starting at $40 – $65</span>
-                </div>
-                <p class="text-xs text-cocoa-light mt-0.5">Classic swirls to custom color-matching, piping, or toppers.</p>
-              </li>
-              <li class="border-b border-vanilla-dark pb-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span>Custom Themed Cakes</span>
-                  <span class="font-serif font-bold text-purple-deep whitespace-nowrap">6" $80+ | 8" $115+</span>
-                </div>
-                <p class="text-xs text-cocoa-light mt-0.5">Two-layer cakes with multicolor frosting, ruffled piping &amp; hand-piped lettering.</p>
-              </li>
-              <li class="border-b border-vanilla-dark pb-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span>Sculpted &amp; Two-Tiered Themed Cakes</span>
-                  <span class="font-serif font-bold text-purple-deep whitespace-nowrap">Starting at $195 – $280+</span>
-                </div>
-                <p class="text-xs text-cocoa-light mt-0.5">e.g., Monster Truck ramp, cookie-dirt detailing, specialty &amp; toy toppers.</p>
-              </li>
-              <li class="pb-1">
-                <div class="flex items-center justify-between gap-2">
-                  <span>Dessert Table Sampler</span>
-                  <span class="font-serif font-bold text-purple-deep whitespace-nowrap">Starting at $175</span>
-                </div>
-                <p class="text-xs text-cocoa-light mt-0.5">6" custom cake + 1 doz cupcakes + 1 doz cookies/pops.</p>
-              </li>
-            </ul>
-            <button type="button" data-package="Sweets Only (Custom Order)" class="select-package-btn w-full py-3.5 px-6 rounded-full bg-cocoa text-vanilla font-bold hover:bg-cocoa-dark transition-all shadow-md">
-              Select Package
-            </button>
-          </div>
-
-          <div class="reveal-target lift-card rounded-3xl bg-mint-soft border-4 border-cocoa p-8 shadow-warm flex flex-col">
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="px-4 py-1 rounded-full bg-cocoa text-vanilla text-xs font-extrabold uppercase tracking-wider">Option 2</span>
-              <span class="text-3xl" aria-hidden="true">🎈</span>
-            </div>
-            <h3 class="font-serif text-3xl font-extrabold text-cocoa mb-2">Party Decor Only</h3>
-            <p class="text-sm text-cocoa/85 mb-6">
-              Coordinated balloons, banners, linens, and cake stands to transform your gathering space.
-            </p>
-            <ul class="space-y-4 text-sm sm:text-base text-cocoa font-medium mb-8 flex-1">
-              <li class="border-b border-mint-deep/30 pb-3">
-                <div class="flex items-center justify-between gap-2">
-                  <span>Tabletop Accent Package</span>
-                  <span class="font-serif font-bold text-cocoa whitespace-nowrap">Starting at $175</span>
-                </div>
-                <p class="text-xs text-cocoa/80 mt-0.5">8 ft organic balloon garland, bunting &amp; cake stand rental.</p>
-              </li>
-              <li class="border-b border-mint-deep/30 pb-3">
-                <div class="flex items-center justify-between gap-2">
-                  <span>Signature Backdrop &amp; Cake Table</span>
-                  <span class="font-serif font-bold text-cocoa whitespace-nowrap">Starting at $425</span>
-                </div>
-                <p class="text-xs text-cocoa/80 mt-0.5">Arch backdrop, 10 ft balloon garland, stands, styling &amp; setup.</p>
-              </li>
-              <li class="pb-1">
-                <div class="flex items-center justify-between gap-2">
-                  <span>Full Celebration Room Setup</span>
-                  <span class="font-serif font-bold text-cocoa whitespace-nowrap">Starting at $750</span>
-                </div>
-                <p class="text-xs text-cocoa/80 mt-0.5">Double backdrop/feature wall, 14 ft deluxe garland, centerpieces &amp; teardown.</p>
-              </li>
-            </ul>
-            <button type="button" data-package="Party Decor Only (Custom Order)" class="select-package-btn w-full py-3.5 px-6 rounded-full bg-mint-deep text-cocoa font-extrabold border-2 border-cocoa hover:bg-vanilla transition-all shadow-md">
-              Select Package
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="w-full bg-vanilla">
-      <div class="scallop-top-cocoa"></div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- COMBINED FULL PACKAGE (BEST VALUE — SAVE 15%!)                        -->
-    <!-- ===================================================================== -->
-    <section id="packages" class="bg-cocoa text-vanilla py-16 sm:py-24 relative overflow-hidden">
-      <div class="pointer-events-none absolute -top-20 left-1/4 w-96 h-96 rounded-full bg-purple/25 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-20 right-1/4 w-96 h-96 rounded-full bg-mint/20 blur-3xl"></div>
-
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-          <span class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-purple text-white text-xs sm:text-sm uppercase tracking-[0.15em] font-extrabold mb-4 border-2 border-mint shadow-pop">
-            Option 3 &bull; Best Value — Save 15%
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-vanilla mb-3">
-            Combined Full Packages
-          </h2>
-          <p class="text-sm sm:text-base text-vanilla/85">
-            Bundle <strong>Sweets + Party Decor</strong> together and save 15% on your entire celebration.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-          <div class="reveal-target lift-card relative flex flex-col rounded-3xl bg-mint text-cocoa border-4 border-vanilla p-8 shadow-warm">
-            <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-purple text-white text-xs font-extrabold shadow-md">
-              SAVE $50 (15% OFF)
-            </span>
-            <h3 class="font-serif text-2xl font-extrabold text-cocoa mb-1">Sweet Gathering Bundle</h3>
-            <p class="text-sm text-cocoa/85 font-semibold mb-4">Intimate parties &amp; custom cakes</p>
-            <div class="mb-6 pb-6 border-b-2 border-cocoa/20">
-              <span class="block text-xs font-bold line-through text-cocoa/70">Separate Value ~$335</span>
-              <div class="flex items-baseline gap-2">
-                <span class="font-serif text-4xl font-extrabold text-cocoa">$285</span>
-                <span class="text-xs font-bold text-purple-deep uppercase">Starting at</span>
-              </div>
-            </div>
-            <ul class="space-y-3 text-sm text-cocoa font-medium mb-8 flex-1">
-              <li class="flex items-start gap-2.5"><span class="font-extrabold text-purple-deep">&#10003;</span><span>Custom 8" themed cake ($115 value)</span></li>
-              <li class="flex items-start gap-2.5"><span class="font-extrabold text-purple-deep">&#10003;</span><span>1 dozen cupcakes ($45 value)</span></li>
-              <li class="flex items-start gap-2.5"><span class="font-extrabold text-purple-deep">&#10003;</span><span>Tabletop Accent Decor: 8 ft garland, bunting &amp; stand ($175 value)</span></li>
-            </ul>
-            <button type="button" data-package="Sweet Gathering Bundle ($285 — Save 15%)" class="select-package-btn w-full py-3.5 px-6 rounded-full bg-cocoa text-vanilla font-bold hover:bg-cocoa-dark transition-all shadow-md">
-              Book Now
-            </button>
-          </div>
-
-          <div class="reveal-target lift-card relative flex flex-col rounded-3xl bg-purple text-white border-4 border-mint p-8 shadow-pop lg:-translate-y-3">
-            <span class="absolute -top-4 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full bg-mint text-cocoa text-xs font-extrabold uppercase tracking-wider shadow-md border-2 border-cocoa whitespace-nowrap">
-              Most Popular &bull; Save $95 (15% Off)
-            </span>
-            <h3 class="font-serif text-2xl font-extrabold text-white mb-1 mt-2">Signature Party Experience</h3>
-            <p class="text-sm text-vanilla/95 font-semibold mb-4">Birthdays &amp; showers</p>
-            <div class="mb-6 pb-6 border-b-2 border-white/30">
-              <span class="block text-xs font-bold line-through text-vanilla/80">Separate Value ~$630</span>
-              <div class="flex items-baseline gap-2">
-                <span class="font-serif text-4xl font-extrabold text-white">$535</span>
-                <span class="text-xs font-bold text-mint uppercase">Starting at</span>
-              </div>
-            </div>
-            <ul class="space-y-3 text-sm text-vanilla font-medium mb-8 flex-1">
-              <li class="flex items-start gap-2.5"><span class="font-extrabold text-mint">&#10003;</span><span>Custom 8" themed cake ($115 value)</span></li>
-              <li class="flex items-start gap-2.5"><span class="font-extrabold text-mint">&#10003;</span><span>2 dozen cupcakes ($90 value)</span></li>
-              <li class="flex items-start gap-2.5"><span class="font-extrabold text-mint">&#10003;</span><span>Signature Backdrop &amp; Cake Table: arch, 10 ft garland &amp; setup ($425 value)</span></li>
-            </ul>
-            <button type="button" data-package="Signature Party Experience ($535 — Save 15%)" class="select-package-btn w-full py-3.5 px-6 rounded-full bg-mint text-cocoa font-extrabold hover:bg-vanilla transition-all shadow-lg border-2 border-cocoa">
-              Book Now
-            </button>
-          </div>
-
-          <div class="reveal-target lift-card relative flex flex-col rounded-3xl bg-vanilla text-cocoa border-4 border-purple p-8 shadow-warm">
-            <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-purple text-white text-xs font-extrabold shadow-md">
-              SAVE $165 (15% OFF)
-            </span>
-            <h3 class="font-serif text-2xl font-extrabold text-cocoa mb-1">Grand Celebration Suite</h3>
-            <p class="text-sm text-cocoa-light font-semibold mb-4">Sculpted cakes &amp; milestones</p>
-            <div class="mb-6 pb-6 border-b-2 border-cocoa/15">
-              <span class="block text-xs font-bold line-through text-cocoa-light">Separate Value ~$1,105</span>
-              <div class="flex items-baseline gap-2">
-                <span class="font-serif text-4xl font-extrabold text-cocoa">$940</span>
-                <span class="text-xs font-bold text-purple-deep uppercase">Starting at</span>
-              </div>
-            </div>
-            <ul class="space-y-3 text-sm text-cocoa font-medium mb-8 flex-1">
-              <li class="flex items-start gap-2.5"><span class="font-extrabold text-purple-deep">&#10003;</span><span>Sculpted/Two-tiered themed cake ($220 value)</span></li>
-              <li class="flex items-start gap-2.5"><span class="font-extrabold text-purple-deep">&#10003;</span><span>3 dozen assorted treats ($135 value)</span></li>
-              <li class="flex items-start gap-2.5"><span class="font-extrabold text-purple-deep">&#10003;</span><span>Full Celebration Room Setup: double backdrop, 14 ft garland &amp; teardown ($750 value)</span></li>
-            </ul>
-            <button type="button" data-package="Grand Celebration Suite ($940 — Save 15%)" class="select-package-btn w-full py-3.5 px-6 rounded-full bg-purple text-white font-bold hover:bg-purple-deep transition-all shadow-md">
-              Book Now
-            </button>
-          </div>
-        </div>
-
-        <p class="text-center text-xs sm:text-sm text-vanilla/85 mt-10 max-w-2xl mx-auto italic">
-          All prices are starting rates. Toy/specialty toppers, intricate sculpted details, rush orders under 7 days, and delivery beyond 15–20 miles are quoted custom.
-        </p>
-      </div>
-    </section>
-
-    <div class="w-full bg-cocoa">
-      <div class="scallop-top-vanilla"></div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- 4. PAST WORK GALLERY — SCROLLABLE ARROW CAROUSELS PER CATEGORY        -->
-    <!-- ===================================================================== -->
-    <section id="gallery" class="py-16 sm:py-24 bg-vanilla">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-          <span class="inline-block px-4 py-1 rounded-full bg-purple-soft text-purple-deep border border-purple/30 text-xs uppercase tracking-[0.2em] font-bold mb-3">
-            Past Work
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-cocoa mb-3">A Taste of Our Celebrations</h2>
-          <p class="text-sm sm:text-base text-cocoa-light">
-            Scroll through each category using the arrows (or swipe on mobile) and tap any photo for details.
-          </p>
-        </div>
-
-        <!-- Category Row 1: Cakes & Sweets -->
-        <div class="reveal-target mb-14">
-          <div class="flex items-center justify-between gap-4 mb-5">
+      <!-- TAB 1: PHOTO MANAGER -->
+      <div id="tab-photos" class="space-y-8">
+        <!-- Category Selector -->
+        <div class="bg-white rounded-3xl border-4 border-cocoa p-6 sm:p-8 shadow-lg space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-wider text-purple-deep">Category 1</span>
-              <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-cocoa">Cakes &amp; Homemade Sweets</h3>
+              <h2 class="font-serif text-2xl font-extrabold text-cocoa">Drop Photos Into a Category</h2>
+              <p class="text-sm text-cocoa-light">Photos are automatically resized for fast loading and go live immediately.</p>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" data-carousel-prev="carousel-sweets" aria-label="Scroll Cakes & Sweets left" class="w-11 h-11 rounded-full bg-white border-2 border-cocoa text-cocoa hover:bg-purple hover:text-white flex items-center justify-center font-bold text-lg shadow-sm transition-colors">
-                &#8592;
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-cat="sweets" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-cocoa bg-purple text-white">
+                🧁 Cakes &amp; Sweets
               </button>
-              <button type="button" data-carousel-next="carousel-sweets" aria-label="Scroll Cakes & Sweets right" class="w-11 h-11 rounded-full bg-white border-2 border-cocoa text-cocoa hover:bg-purple hover:text-white flex items-center justify-center font-bold text-lg shadow-sm transition-colors">
-                &#8594;
+              <button type="button" data-cat="decor" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-cocoa bg-mint-soft text-cocoa hover:bg-mint">
+                🎈 Party Decor
+              </button>
+              <button type="button" data-cat="setups" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-cocoa bg-mint-soft text-cocoa hover:bg-mint">
+                🎉 Full Setups
               </button>
             </div>
           </div>
-          <div id="carousel-sweets" class="carousel-track"></div>
+
+          <!-- Optional Caption Fields -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="upload-title" class="block text-xs font-bold uppercase tracking-wider text-cocoa-light mb-1">Photo Title (optional)</label>
+              <input id="upload-title" type="text" placeholder="e.g., Princess 3rd Birthday Cake" class="w-full px-4 py-2.5 rounded-xl bg-vanilla border-2 border-cocoa/25 text-sm focus:outline-none focus:border-purple" />
+            </div>
+            <div>
+              <label for="upload-badge" class="block text-xs font-bold uppercase tracking-wider text-cocoa-light mb-1">Corner Badge (optional)</label>
+              <input id="upload-badge" type="text" placeholder="e.g., Custom Cake or Balloon Arch" class="w-full px-4 py-2.5 rounded-xl bg-vanilla border-2 border-cocoa/25 text-sm focus:outline-none focus:border-purple" />
+            </div>
+          </div>
+          <div>
+            <label for="upload-desc" class="block text-xs font-bold uppercase tracking-wider text-cocoa-light mb-1">Short Description (optional)</label>
+            <input id="upload-desc" type="text" placeholder="e.g., Two-layer vanilla cake with hand-piped frosting and custom toppers." class="w-full px-4 py-2.5 rounded-xl bg-vanilla border-2 border-cocoa/25 text-sm focus:outline-none focus:border-purple" />
+          </div>
+
+          <!-- Drag & Drop Zone -->
+          <div
+            id="drop-zone"
+            class="relative rounded-3xl border-4 border-dashed border-purple/50 bg-vanilla hover:bg-mint-soft/50 transition-colors p-8 sm:p-12 text-center cursor-pointer"
+          >
+            <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple class="hidden" />
+            <div class="text-4xl mb-2">📸</div>
+            <p class="font-serif text-xl font-bold text-cocoa mb-1">
+              Drop photos here for <span id="drop-cat-label" class="text-purple-deep">Cakes &amp; Sweets</span>
+            </p>
+            <p class="text-xs sm:text-sm text-cocoa-light mb-4">
+              Or tap to pick one or multiple photos from your phone or computer (JPG, PNG, WebP).
+            </p>
+            <span class="inline-block px-6 py-2.5 rounded-full bg-purple text-white text-sm font-bold border-2 border-cocoa shadow-sm">
+              Choose Photos
+            </span>
+            <p id="upload-status" class="hidden mt-4 text-sm font-bold text-purple-deep"></p>
+          </div>
         </div>
 
-        <!-- Category Row 2: Party Decor -->
-        <div class="reveal-target mb-14">
-          <div class="flex items-center justify-between gap-4 mb-5">
+        <!-- Current Photos in Active Category -->
+        <div class="bg-white rounded-3xl border-4 border-cocoa p-6 sm:p-8 shadow-lg">
+          <div class="flex items-center justify-between gap-4 mb-6">
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-wider text-mint-deep">Category 2</span>
-              <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-cocoa">Party Decor &amp; Balloon Garlands</h3>
+              <h3 class="font-serif text-2xl font-extrabold text-cocoa">
+                Uploaded Photos: <span id="list-cat-label" class="text-purple-deep">Cakes &amp; Sweets</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-cocoa-light">Use arrows to change the scroll order on the live website.</p>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" data-carousel-prev="carousel-decor" aria-label="Scroll Party Decor left" class="w-11 h-11 rounded-full bg-white border-2 border-cocoa text-cocoa hover:bg-purple hover:text-white flex items-center justify-center font-bold text-lg shadow-sm transition-colors">
-                &#8592;
-              </button>
-              <button type="button" data-carousel-next="carousel-decor" aria-label="Scroll Party Decor right" class="w-11 h-11 rounded-full bg-white border-2 border-cocoa text-cocoa hover:bg-purple hover:text-white flex items-center justify-center font-bold text-lg shadow-sm transition-colors">
-                &#8594;
-              </button>
-            </div>
+            <button id="refresh-photos-btn" type="button" class="px-4 py-2 rounded-full bg-mint-soft border-2 border-cocoa text-xs font-bold hover:bg-mint">
+              Refresh
+            </button>
           </div>
-          <div id="carousel-decor" class="carousel-track"></div>
-        </div>
-
-        <!-- Category Row 3: Full Setups -->
-        <div class="reveal-target">
-          <div class="flex items-center justify-between gap-4 mb-5">
-            <div>
-              <span class="text-xs font-extrabold uppercase tracking-wider text-purple-deep">Category 3</span>
-              <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-cocoa">Full Celebration Setups</h3>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" data-carousel-prev="carousel-setups" aria-label="Scroll Full Setups left" class="w-11 h-11 rounded-full bg-white border-2 border-cocoa text-cocoa hover:bg-purple hover:text-white flex items-center justify-center font-bold text-lg shadow-sm transition-colors">
-                &#8592;
-              </button>
-              <button type="button" data-carousel-next="carousel-setups" aria-label="Scroll Full Setups right" class="w-11 h-11 rounded-full bg-white border-2 border-cocoa text-cocoa hover:bg-purple hover:text-white flex items-center justify-center font-bold text-lg shadow-sm transition-colors">
-                &#8594;
-              </button>
-            </div>
-          </div>
-          <div id="carousel-setups" class="carousel-track"></div>
+          <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
       </div>
-    </section>
 
-    <div class="w-full bg-vanilla">
-      <div class="bunting-strip"></div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- 5. CONTACT & SERVICE REQUEST SECTION                                  -->
-    <!-- ===================================================================== -->
-    <section id="contact" class="py-16 sm:py-24 bg-vanilla-dark/60">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10">
-          <span class="inline-block px-4 py-1 rounded-full bg-mint text-cocoa text-xs uppercase tracking-[0.2em] font-bold mb-3 border border-cocoa">
-            Contact / Request
-          </span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-cocoa mb-3">Let’s Plan Something Sweet</h2>
-          <p class="text-sm sm:text-base text-cocoa-light max-w-xl mx-auto">
-            Fill out your event details below and we’ll follow up with availability and a custom quote.
-          </p>
-        </div>
-
-        <div class="reveal-target mb-8 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-purple text-white border-4 border-cocoa px-6 py-4 shadow-md">
-          <div class="text-center sm:text-left">
-            <span class="block text-xs uppercase tracking-wider text-mint font-bold">Business Email</span>
-            <a id="display-email-link" href="mailto:warringsweetsandpartydecor@gmail.com" class="font-serif text-lg sm:text-xl font-bold text-white hover:text-mint transition-colors break-all">
-              warringsweetsandpartydecor@gmail.com
-            </a>
+      <!-- TAB 2: INQUIRIES -->
+      <div id="tab-inquiries" class="hidden bg-white rounded-3xl border-4 border-cocoa p-6 sm:p-8 shadow-lg">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-serif text-2xl font-extrabold text-cocoa">Customer Inquiries</h2>
+            <p class="text-sm text-cocoa-light">Every contact form submission is backed up here automatically.</p>
           </div>
-          <button id="copy-email-btn" type="button" class="px-5 py-2.5 rounded-full bg-mint text-cocoa text-sm font-bold border-2 border-cocoa hover:bg-vanilla transition-all shadow-sm shrink-0">
-            <span id="copy-email-text">Copy Email</span>
+          <button id="refresh-inquiries-btn" type="button" class="px-4 py-2 rounded-full bg-mint-soft border-2 border-cocoa text-xs font-bold hover:bg-mint">
+            Refresh
           </button>
         </div>
-
-        <form
-          id="inquiry-form"
-          method="POST"
-          novalidate
-          class="reveal-target bg-white rounded-3xl border-4 border-cocoa p-6 sm:p-10 shadow-warm space-y-6"
-        >
-          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label for="name" class="block text-sm font-bold text-cocoa mb-1.5">Your Name <span class="text-purple-deep">*</span></label>
-              <input id="name" name="name" type="text" required placeholder="e.g., Hannah Miller" class="w-full px-4 py-3 rounded-xl bg-vanilla border-2 border-cocoa/25 text-cocoa focus:outline-none focus:border-purple focus:ring-2 focus:ring-purple/25" />
-            </div>
-            <div>
-              <label for="email" class="block text-sm font-bold text-cocoa mb-1.5">Email Address <span class="text-purple-deep">*</span></label>
-              <input id="email" name="email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-vanilla border-2 border-cocoa/25 text-cocoa focus:outline-none focus:border-purple focus:ring-2 focus:ring-purple/25" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            <div>
-              <label for="phone" class="block text-sm font-bold text-cocoa mb-1.5">Phone</label>
-              <input id="phone" name="phone" type="tel" placeholder="(555) 123-4567" class="w-full px-4 py-3 rounded-xl bg-vanilla border-2 border-cocoa/25 text-cocoa focus:outline-none focus:border-purple focus:ring-2 focus:ring-purple/25" />
-            </div>
-            <div>
-              <label for="event-date" class="block text-sm font-bold text-cocoa mb-1.5">Event Date <span class="text-purple-deep">*</span></label>
-              <input id="event-date" name="eventDate" type="date" required class="w-full px-4 py-3 rounded-xl bg-vanilla border-2 border-cocoa/25 text-cocoa focus:outline-none focus:border-purple focus:ring-2 focus:ring-purple/25" />
-            </div>
-            <div>
-              <label for="guest-count" class="block text-sm font-bold text-cocoa mb-1.5">Guest Count</label>
-              <input id="guest-count" name="guestCount" type="number" min="1" placeholder="e.g., 30" class="w-full px-4 py-3 rounded-xl bg-vanilla border-2 border-cocoa/25 text-cocoa focus:outline-none focus:border-purple focus:ring-2 focus:ring-purple/25" />
-            </div>
-          </div>
-
-          <div>
-            <label for="selected-package" class="block text-sm font-bold text-cocoa mb-1.5">Service / Package</label>
-            <select id="selected-package" name="selectedPackage" class="w-full px-4 py-3 rounded-xl bg-vanilla border-2 border-cocoa/25 text-cocoa focus:outline-none focus:border-purple focus:ring-2 focus:ring-purple/25">
-              <option value="Custom Quote / Undecided">Custom Quote / Undecided</option>
-              <option value="Sweets Only (Custom Order)">Sweets Only (Custom Order)</option>
-              <option value="Party Decor Only (Custom Order)">Party Decor Only (Custom Order)</option>
-              <option value="Sweet Gathering Bundle ($285 — Save 15%)">Sweet Gathering Bundle ($285 — Save 15%)</option>
-              <option value="Signature Party Experience ($535 — Save 15%)">Signature Party Experience ($535 — Save 15%)</option>
-              <option value="Grand Celebration Suite ($940 — Save 15%)">Grand Celebration Suite ($940 — Save 15%)</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="details" class="block text-sm font-bold text-cocoa mb-1.5">Theme / Colors / Topper Details <span class="text-purple-deep">*</span></label>
-            <textarea id="details" name="details" rows="4" required placeholder="Share your cake flavors, party colors, theme ideas, topper requests, or any special details..." class="w-full px-4 py-3 rounded-xl bg-vanilla border-2 border-cocoa/25 text-cocoa focus:outline-none focus:border-purple focus:ring-2 focus:ring-purple/25"></textarea>
-          </div>
-
-          <div id="form-feedback" class="hidden rounded-2xl p-4 text-sm font-semibold"></div>
-
-          <button id="submit-btn" type="submit" class="w-full py-4 px-8 rounded-full bg-purple text-white font-extrabold text-base border-2 border-cocoa shadow-pop hover:bg-purple-deep transition-all">
-            Send Service Request
-          </button>
-        </form>
+        <div id="inquiries-list" class="space-y-4"></div>
       </div>
     </section>
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- 6. FOOTER                                                             -->
-  <!-- ===================================================================== -->
-  <footer class="bg-cocoa text-vanilla py-14 border-t-4 border-mint">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <div class="flex flex-col items-center mb-6">
-        <div class="w-24 h-24 rounded-3xl bg-white p-1.5 border-4 border-mint shadow-md flex items-center justify-center overflow-hidden mb-3">
-          <img
-            src="images/logo.png"
-            alt="Warring Sweets and Party Decor Logo"
-            class="brand-logo w-full h-full"
-          />
-        </div>
-        <span class="font-serif text-2xl font-bold tracking-tight">Warring Sweets</span>
-        <span class="text-sm italic text-mint font-medium">and Party Decor</span>
-      </div>
-
-      <div class="flex flex-wrap justify-center gap-6 text-sm font-semibold text-vanilla/90 mb-6">
-        <a href="#our-story" class="hover:text-mint transition-colors">Our Story</a>
-        <a href="#offerings" class="hover:text-mint transition-colors">Sweets &amp; Decor</a>
-        <a href="#packages" class="hover:text-mint transition-colors">Packages</a>
-        <a href="#gallery" class="hover:text-mint transition-colors">Gallery</a>
-        <a href="#contact" class="hover:text-mint transition-colors">Contact</a>
-      </div>
-
-      <p class="text-sm text-vanilla/85 mb-6">
-        Email: <a id="footer-email-link" href="mailto:warringsweetsandpartydecor@gmail.com" class="text-mint font-bold hover:underline">warringsweetsandpartydecor@gmail.com</a>
-      </p>
-
-      <p class="text-xs text-vanilla/65">
-        &copy; 2026 Warring Sweets and Party Decor. All rights reserved.
-        &bull; <a href="/admin/" class="underline/50 hover:text-mint transition-colors">Owner Portal</a>
-      </p>
-    </div>
-  </footer>
-
-  <!-- Gallery Detail Modal -->
-  <div id="gallery-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-cocoa/75 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="animate-modal relative w-full max-w-xl rounded-3xl bg-vanilla border-4 border-purple p-6 sm:p-8 shadow-2xl my-auto">
-      <button id="modal-close-btn" type="button" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-mint text-cocoa font-bold flex items-center justify-center border border-cocoa hover:bg-purple hover:text-white transition-colors">
-        &#10005;
-      </button>
-
-      <div id="modal-image-wrap" class="hidden mb-5">
-        <div class="rounded-2xl overflow-hidden bg-white border-2 border-cocoa/20 shadow-inner">
-          <img id="modal-image" src="" alt="" class="w-full max-h-80 object-contain bg-vanilla-dark/30 mx-auto" />
-        </div>
-        <div id="modal-thumbs" class="hidden flex items-center justify-center gap-2 mt-3"></div>
-      </div>
-
-      <p id="modal-tag" class="text-xs uppercase tracking-wider font-extrabold text-purple-deep mb-2"></p>
-      <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-extrabold text-cocoa mb-3"></h3>
-      <p id="modal-desc" class="text-sm sm:text-base text-cocoa-light leading-relaxed mb-5"></p>
-      <div id="modal-details" class="rounded-2xl bg-mint-soft border-2 border-mint-deep px-4 py-3 text-xs sm:text-sm font-bold text-cocoa mb-6"></div>
-      <div class="flex flex-col sm:flex-row gap-3">
-        <a id="modal-inquire-btn" href="#contact" class="flex-1 text-center py-3 px-6 rounded-full bg-purple text-white font-bold text-sm border-2 border-cocoa hover:bg-purple-deep transition-all">
-          Request Something Similar
-        </a>
-        <button id="modal-dismiss-btn" type="button" class="py-3 px-6 rounded-full bg-white text-cocoa font-bold text-sm border-2 border-cocoa hover:bg-vanilla-dark transition-all">
-          Close
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT                                                            -->
-  <!-- ===================================================================== -->
   <script>
-    const BUSINESS_EMAIL = "warringsweetsandpartydecor@gmail.com";
-
-    // Built-in showcase items (real creations + any new photos uploaded via /admin appear first automatically!)
-    const BUILTIN_SWEETS = [
-      {
-        id: 'builtin-bluey',
-        category: 'sweets',
-        tag: 'Sweets',
-        badge: 'Two-Tier Cake',
-        title: 'Bluey & Friends Two-Tier Birthday Cake',
-        description: 'Two-tiered textured blue frosting cake topped with Bluey, Bingo, Bandit, and friends figurines with piped borders and matching cupcake tower.',
-        details: 'Sculpted Two-Tier Cake • Textured Frosting & Character Toppers',
-        imageUrl: 'images/bluey-birthday-cake.jpg',
-      },
-      {
-        id: 'builtin-two-the-moon',
-        category: 'sweets',
-        tag: 'Sweets',
-        badge: 'Space Theme',
-        title: 'Two the Moon — Space 2nd Birthday Cake',
-        description: 'Galaxy-swirled blue and silver frosted sheet cake with piped shell borders, astronaut figurines, metallic planet toppers, and moon birthday plaque.',
-        details: 'Custom Themed Sheet Cake • Galaxy Frosting & Space Toppers',
-        imageUrl: 'images/two-the-moon-space-cake.jpg',
-      },
-      {
-        id: 'builtin-two-cool',
-        category: 'sweets',
-        tag: 'Sweets',
-        badge: 'Custom 2nd Birthday',
-        title: 'Two Cool of a Dude — 2nd Birthday Cake',
-        description: 'Multicolor watercolor frosting, ruffled rainbow piping borders, hand-piped lettering, and specialty sprinkle number candle topper.',
-        details: 'Custom Themed Cake • Watercolor Frosting & Ruffled Piping',
-        imageUrl: 'images/two-cool-full-setup.jpg',
-        images: [
-          { src: 'images/two-cool-full-setup.jpg', label: 'Party Table View' },
-          { src: 'images/two-cool-birthday-cake.jpg', label: 'Top View' },
-          { src: 'images/two-cool-birthday-cake-side.jpg', label: 'Watercolor Sides' },
-        ],
-      },
-      {
-        id: 'builtin-football',
-        category: 'sweets',
-        tag: 'Sweets',
-        badge: 'Sculpted Cake',
-        title: 'Game Day Sculpted Football Cake',
-        description: 'Rich chocolate sculpted football cake with piped white frosting laces and stripes, resting on a bed of vibrant green grass detailing.',
-        details: 'Sculpted Specialty Cake • Chocolate Frosting & Field Detailing',
-        imageUrl: 'images/football-gameday-cake.jpg',
-      },
-      {
-        id: 'builtin-monster-truck',
-        category: 'sweets',
-        tag: 'Sweets',
-        badge: 'Sculpted Cake',
-        title: 'Monster Truck 1st Birthday Cake',
-        description: 'Two-tiered sculpted dirt-ramp cake with vibrant blue and green frosting, crushed cookie dirt detailing, toy monster trucks, and themed birthday topper.',
-        details: 'Sculpted Two-Tier Cake • Cookie Dirt & Toy Toppers',
-        imageUrl: 'images/monster-truck-cake.jpg',
-      },
-    ];
-
-    const BUILTIN_DECOR = [
-      {
-        id: 'builtin-decor-two-cool',
-        category: 'decor',
-        tag: 'Party Decor',
-        badge: 'Balloon Garland',
-        title: 'Two Cool Confetti Backdrop & Organic Balloon Garland',
-        description: 'Bright teal, peach, sunny yellow, and sky-blue organic balloon garland framing a custom confetti banner, coordinated cups, plates, and table runner.',
-        details: 'Signature Backdrop & Cake Table • Coordinated Palette Styling',
-        imageUrl: 'images/two-cool-full-setup.jpg',
-      },
-      {
-        id: 'builtin-decor-moon',
-        category: 'decor',
-        tag: 'Party Decor',
-        badge: 'Space Arch',
-        title: 'Two the Moon — Galaxy Balloon Arch & Banner',
-        description: 'Deep navy, metallic silver, slate blue, and white organic balloon garland paired with a custom planet banner, rocket cutouts, and constellation table runner.',
-        details: 'Signature Backdrop & Cake Table • Setup & Styling',
-        imageUrl: 'images/two-the-moon-space-cake.jpg',
-      },
-      {
-        id: 'builtin-decor-football',
-        category: 'decor',
-        tag: 'Party Decor',
-        badge: 'Game Day Decor',
-        title: 'Touchdown Garland, Football Bunting & Field Runner',
-        description: 'Forest green, chocolate brown, and white balloon garland with football pennant bunting, chalkboard Touchdown signage, and yard-line table runner.',
-        details: 'Tabletop Accent & Backdrop Decor • Theme-Matched Details',
-        imageUrl: 'images/football-gameday-cake.jpg',
-      },
-    ];
-
-    const BUILTIN_SETUPS = [
-      {
-        id: 'builtin-setup-two-cool',
-        category: 'setups',
-        tag: 'Full Setups',
-        badge: 'Full 2nd Birthday',
-        title: 'Two Cool of a Dude — Full 2nd Birthday Bundle',
-        description: 'Complete celebration setup pairing the watercolor rainbow birthday cake and tiered cupcakes with a full organic balloon garland, backdrop banner, and table styling.',
-        details: 'Signature Party Experience • Sweets + Decor Bundle (-15%)',
-        imageUrl: 'images/two-cool-full-setup.jpg',
-      },
-      {
-        id: 'builtin-setup-moon',
-        category: 'setups',
-        tag: 'Full Setups',
-        badge: 'Space Suite',
-        title: 'Two the Moon — Complete Space Birthday Suite',
-        description: 'All-in-one space celebration featuring the galaxy astronaut cake, tiered cupcake dessert table, navy & silver balloon garland, planet banner, and constellation linens.',
-        details: 'Grand Celebration Suite • Sweets + Decor Bundle (-15%)',
-        imageUrl: 'images/two-the-moon-space-cake.jpg',
-      },
-      {
-        id: 'builtin-setup-bluey',
-        category: 'setups',
-        tag: 'Full Setups',
-        badge: 'Bluey Bundle',
-        title: 'Bluey Birthday Cake, Cupcake Tower & Pastel Garland',
-        description: 'Two-tier Bluey birthday cake, 3-tier matching cupcake stand, pastel orange & blue balloon garland, Happy Birthday banner, and themed tableware.',
-        details: 'Signature Party Experience • Sweets + Decor Bundle (-15%)',
-        imageUrl: 'images/bluey-birthday-cake.jpg',
-      },
-      {
-        id: 'builtin-setup-football',
-        category: 'setups',
-        tag: 'Full Setups',
-        badge: 'Game Day Suite',
-        title: 'Game Day Touchdown Cake & Tailgate Setup',
-        description: 'Sculpted chocolate football centerpiece cake paired with a green, brown & white balloon garland, football bunting, snack bowls, and yard-line table styling.',
-        details: 'Sweet Gathering Bundle • Sweets + Decor Bundle (-15%)',
-        imageUrl: 'images/football-gameday-cake.jpg',
-      },
-    ];
-
-    const CATEGORY_LABELS = {
-      sweets: 'Sweets',
+    const TOKEN_KEY = 'warring_admin_token';
+    const CAT_LABELS = {
+      sweets: 'Cakes & Sweets',
       decor: 'Party Decor',
       setups: 'Full Setups',
     };
 
-    function createGalleryCard(item) {
-      const article = document.createElement('article');
-      article.className = 'carousel-slide gallery-card group cursor-pointer rounded-3xl bg-white border-2 border-cocoa overflow-hidden shadow-warm hover:-translate-y-1 transition-all duration-300 flex flex-col';
+    let activeCategory = 'sweets';
+    let allItems = [];
 
-      const media = document.createElement('div');
-      if (item.imageUrl) {
-        media.className = 'relative h-64 bg-cocoa/10 overflow-hidden';
-        const img = document.createElement('img');
-        img.src = item.imageUrl;
-        img.alt = item.title;
-        img.loading = 'lazy';
-        img.className = 'w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105';
-        media.appendChild(img);
+    const loginView = document.getElementById('login-view');
+    const dashboardView = document.getElementById('dashboard-view');
+    const logoutBtn = document.getElementById('logout-btn');
+    const toastEl = document.getElementById('toast');
 
-        const scrim = document.createElement('div');
-        scrim.className = 'pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-cocoa/70 via-cocoa/20 to-transparent';
-        media.appendChild(scrim);
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      clearTimeout(toastEl._t);
+      toastEl._t = setTimeout(() => toastEl.classList.add('hidden'), 3000);
+    }
 
-        if (item.badge) {
-          const badge = document.createElement('span');
-          badge.className = 'absolute bottom-3 left-3 text-xs font-bold uppercase tracking-widest bg-cocoa/85 text-vanilla px-3 py-1 rounded-full border border-mint/70 shadow-sm';
-          badge.textContent = item.badge;
-          media.appendChild(badge);
+    function getToken() {
+      return sessionStorage.getItem(TOKEN_KEY) || '';
+    }
+
+    function setSignedIn(signedIn) {
+      loginView.classList.toggle('hidden', signedIn);
+      dashboardView.classList.toggle('hidden', !signedIn);
+      logoutBtn.classList.toggle('hidden', !signedIn);
+      if (signedIn) {
+        loadPhotos();
+        loadInquiries();
+      }
+    }
+
+    // Resize & compress large phone photos client-side before upload (max 1600px)
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        if (file.type === 'image/gif' || file.size < 350 * 1024) {
+          resolve(file);
+          return;
         }
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const maxDim = 1600;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) return resolve(file);
+              const base = file.name.replace(/\.[^.]+$/, '');
+              resolve(new File([blob], `${base}.jpg`, { type: 'image/jpeg' }));
+            },
+            'image/jpeg',
+            0.86
+          );
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(file);
+        };
+        img.src = url;
+      });
+    }
 
-        if (Array.isArray(item.images) && item.images.length > 1) {
-          const countPill = document.createElement('span');
-          countPill.className = 'absolute top-3 right-3 text-[11px] font-bold bg-vanilla/90 text-cocoa px-2.5 py-1 rounded-full shadow-sm z-10';
-          countPill.textContent = `${item.images.length} Photos`;
-          media.appendChild(countPill);
+    // Login
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('login-error');
+      errEl.classList.add('hidden');
+      const password = document.getElementById('admin-password').value;
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Login failed');
+        sessionStorage.setItem(TOKEN_KEY, data.token);
+        document.getElementById('admin-password').value = '';
+        setSignedIn(true);
+        showToast('Welcome back!');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      sessionStorage.removeItem(TOKEN_KEY);
+      setSignedIn(false);
+    });
+
+    // Main Tabs
+    document.querySelectorAll('.main-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.mainTab;
+        document.querySelectorAll('.main-tab-btn').forEach((b) => {
+          b.className = 'main-tab-btn px-6 py-2.5 rounded-full font-bold text-sm border-2 border-cocoa bg-mint-soft text-cocoa hover:bg-mint';
+        });
+        btn.className = 'main-tab-btn px-6 py-2.5 rounded-full font-bold text-sm border-2 border-cocoa bg-purple text-white';
+        document.getElementById('tab-photos').classList.toggle('hidden', tab !== 'photos');
+        document.getElementById('tab-inquiries').classList.toggle('hidden', tab !== 'inquiries');
+      });
+    });
+
+    // Category Tabs
+    document.querySelectorAll('.cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach((b) => {
+          b.className = 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-cocoa bg-mint-soft text-cocoa hover:bg-mint';
+        });
+        btn.className = 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-cocoa bg-purple text-white';
+        document.getElementById('drop-cat-label').textContent = CAT_LABELS[activeCategory];
+        document.getElementById('list-cat-label').textContent = CAT_LABELS[activeCategory];
+        renderPhotoGrid();
+      });
+    });
+
+    // Drag & Drop + File Picker
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const uploadStatus = document.getElementById('upload-status');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('bg-purple-soft/60', 'border-purple');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('bg-purple-soft/60', 'border-purple');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('bg-purple-soft/60', 'border-purple');
+      if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files?.length) handleFiles(fileInput.files);
+      fileInput.value = '';
+    });
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList);
+      const titleInput = document.getElementById('upload-title');
+      const badgeInput = document.getElementById('upload-badge');
+      const descInput = document.getElementById('upload-desc');
+
+      uploadStatus.classList.remove('hidden');
+      let uploadedCount = 0;
+
+      for (let i = 0; i < files.length; i++) {
+        uploadStatus.textContent = `Uploading photo ${i + 1} of ${files.length}...`;
+        const compressed = await compressImage(files[i]);
+        const fd = new FormData();
+        fd.append('file', compressed);
+        fd.append('category', activeCategory);
+        fd.append('title', titleInput.value.trim());
+        fd.append('badge', badgeInput.value.trim());
+        fd.append('description', descInput.value.trim());
+
+        const res = await fetch('/api/admin/upload', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${getToken()}` },
+          body: fd,
+        });
+        const data = await res.json();
+        if (res.status === 401) {
+          sessionStorage.removeItem(TOKEN_KEY);
+          setSignedIn(false);
+          return;
         }
+        if (!res.ok) {
+          showToast(data.error || 'Upload failed');
+          continue;
+        }
+        uploadedCount++;
+      }
 
-        const hoverOverlay = document.createElement('div');
-        hoverOverlay.className = 'gallery-shot-hover';
-        hoverOverlay.innerHTML = '<span class="gallery-shot-cta">View Details &rarr;</span>';
-        media.appendChild(hoverOverlay);
-      } else {
-        media.className = `relative h-64 bg-gradient-to-br ${item.gradient || 'from-mint to-mint-deep text-cocoa'} flex items-center justify-center p-6`;
-        media.innerHTML = `
-          <div class="text-center">
-            <span class="block text-5xl mb-2 transition-transform duration-300 group-hover:scale-110">${item.emoji || '🎉'}</span>
-            <span class="text-xs font-bold uppercase tracking-widest ${item.badgeClass || 'bg-vanilla text-cocoa'} px-3 py-1 rounded-full">${item.badge || ''}</span>
-          </div>
-          <div class="gallery-shot-hover">
-            <span class="gallery-shot-cta">View Details &rarr;</span>
+      uploadStatus.classList.add('hidden');
+      if (uploadedCount > 0) {
+        titleInput.value = '';
+        badgeInput.value = '';
+        descInput.value = '';
+        showToast(`Uploaded ${uploadedCount} photo${uploadedCount > 1 ? 's' : ''} to ${CAT_LABELS[activeCategory]}!`);
+        await loadPhotos();
+      }
+    }
+
+    async function loadPhotos() {
+      const res = await fetch('/api/gallery');
+      const data = await res.json();
+      allItems = Array.isArray(data.items) ? data.items : [];
+      renderPhotoGrid();
+    }
+
+    function renderPhotoGrid() {
+      const grid = document.getElementById('photo-grid');
+      const items = allItems.filter((item) => item.category === activeCategory);
+      grid.innerHTML = '';
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-vanilla border-2 border-dashed border-cocoa/30 p-8 text-center text-sm text-cocoa-light">
+            No extra uploaded photos in <strong>${CAT_LABELS[activeCategory]}</strong> yet. Drop a photo above to add one!<br/>
+            <span class="text-xs">(New photos you drop here automatically appear first in the ${CAT_LABELS[activeCategory]} carousel, ahead of your built-in showcase photos.)</span>
           </div>
         `;
+        return;
       }
 
-      const body = document.createElement('div');
-      body.className = 'p-6 bg-vanilla flex-1 flex flex-col';
-      const tagP = document.createElement('p');
-      tagP.className = item.category === 'setups'
-        ? 'text-xs font-bold uppercase tracking-wider text-mint-deep mb-1'
-        : 'text-xs font-bold uppercase tracking-wider text-purple-deep mb-1';
-      tagP.textContent = item.tag || CATEGORY_LABELS[item.category] || 'Gallery';
+      items.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border-2 border-cocoa bg-vanilla overflow-hidden flex flex-col';
+        card.innerHTML = `
+          <div class="h-48 bg-cocoa/10 overflow-hidden relative">
+            <img src="${item.imageUrl}" alt="${item.title}" class="w-full h-full object-cover" />
+            <span class="absolute bottom-2 left-2 text-[11px] font-bold bg-cocoa/85 text-vanilla px-2.5 py-0.5 rounded-full">${item.badge || ''}</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <h4 class="font-serif font-bold text-cocoa text-base mb-1">${item.title}</h4>
+            <p class="text-xs text-cocoa-light mb-4 flex-1">${item.description || ''}</p>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-cocoa/15">
+              <div class="flex gap-1.5">
+                <button type="button" data-move-left="${item.id}" ${idx === 0 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-white border border-cocoa text-xs font-bold disabled:opacity-35 hover:bg-mint">←</button>
+                <button type="button" data-move-right="${item.id}" ${idx === items.length - 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-white border border-cocoa text-xs font-bold disabled:opacity-35 hover:bg-mint">→</button>
+              </div>
+              <button type="button" data-delete-item="${item.id}" class="px-3 py-1 rounded-lg bg-red-50 border border-red-400 text-red-700 text-xs font-bold hover:bg-red-100">Delete</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
 
-      const h3 = document.createElement('h4');
-      h3.className = 'font-serif text-xl font-bold text-cocoa mb-2';
-      h3.textContent = item.title;
+      grid.querySelectorAll('[data-move-left], [data-move-right]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const isLeft = btn.hasAttribute('data-move-left');
+          const id = btn.getAttribute(isLeft ? 'data-move-left' : 'data-move-right');
+          const orderedIds = items.map((i) => i.id);
+          const pos = orderedIds.indexOf(id);
+          const swap = isLeft ? pos - 1 : pos + 1;
+          if (swap < 0 || swap >= orderedIds.length) return;
+          [orderedIds[pos], orderedIds[swap]] = [orderedIds[swap], orderedIds[pos]];
 
-      const desc = document.createElement('p');
-      desc.className = 'text-sm text-cocoa-light line-clamp-3';
-      desc.textContent = item.description;
+          await fetch('/api/admin/reorder', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${getToken()}`,
+            },
+            body: JSON.stringify({ category: activeCategory, orderedIds }),
+          });
+          showToast('Order updated!');
+          await loadPhotos();
+        });
+      });
 
-      body.append(tagP, h3, desc);
-      article.append(media, body);
-      article.addEventListener('click', () => openModal(item));
-      return article;
-    }
-
-    function renderCarousel(trackId, items) {
-      const track = document.getElementById(trackId);
-      if (!track) return;
-      track.innerHTML = '';
-      items.forEach((item) => track.appendChild(createGalleryCard(item)));
-    }
-
-    async function loadGallery() {
-      let uploaded = [];
-      if (window.location.protocol.startsWith('http')) {
-        try {
-          const res = await fetch('/api/gallery');
+      grid.querySelectorAll('[data-delete-item]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Remove this photo from the live gallery?')) return;
+          const id = btn.dataset.deleteItem;
+          const res = await fetch(`/api/admin/item/${encodeURIComponent(id)}`, {
+            method: 'DELETE',
+            headers: { Authorization: `Bearer ${getToken()}` },
+          });
           if (res.ok) {
-            const data = await res.json();
-            uploaded = Array.isArray(data.items) ? data.items : [];
-          }
-        } catch {
-          // Local preview or offline: gracefully use built-in gallery
-        }
-      }
-
-      const uploadedSweets = uploaded.filter((i) => i.category === 'sweets');
-      const uploadedDecor = uploaded.filter((i) => i.category === 'decor');
-      const uploadedSetups = uploaded.filter((i) => i.category === 'setups');
-
-      // Newly uploaded photos from /admin appear first, followed by your built-in showcase photos
-      renderCarousel('carousel-sweets', [...uploadedSweets, ...BUILTIN_SWEETS]);
-      renderCarousel('carousel-decor', [...uploadedDecor, ...BUILTIN_DECOR]);
-      renderCarousel('carousel-setups', [...uploadedSetups, ...BUILTIN_SETUPS]);
-    }
-
-    // Wire Left / Right Carousel Arrow Buttons
-    document.querySelectorAll('[data-carousel-prev], [data-carousel-next]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const isNext = btn.hasAttribute('data-carousel-next');
-        const trackId = btn.getAttribute(isNext ? 'data-carousel-next' : 'data-carousel-prev');
-        const track = document.getElementById(trackId);
-        if (!track) return;
-        const step = Math.max(track.clientWidth * 0.85, 300);
-        track.scrollBy({ left: isNext ? step : -step, behavior: 'smooth' });
-      });
-    });
-
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const hamburgerIcon = document.getElementById('hamburger-icon');
-    const closeIcon = document.getElementById('close-icon');
-
-    function toggleMobileMenu(forceClose = false) {
-      const isOpen = !mobileMenu.classList.contains('hidden');
-      const shouldClose = forceClose || isOpen;
-      mobileMenu.classList.toggle('hidden', shouldClose);
-      hamburgerIcon.classList.toggle('hidden', !shouldClose);
-      closeIcon.classList.toggle('hidden', shouldClose);
-      mobileMenuBtn.setAttribute('aria-expanded', String(!shouldClose));
-    }
-    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
-    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => toggleMobileMenu(true));
-    });
-
-    // Gallery Modal
-    const modal = document.getElementById('gallery-modal');
-    const modalImageWrap = document.getElementById('modal-image-wrap');
-    const modalImage = document.getElementById('modal-image');
-    const modalThumbs = document.getElementById('modal-thumbs');
-    const modalTag = document.getElementById('modal-tag');
-    const modalTitle = document.getElementById('modal-title');
-    const modalDesc = document.getElementById('modal-desc');
-    const modalDetails = document.getElementById('modal-details');
-    const modalCloseBtn = document.getElementById('modal-close-btn');
-    const modalDismissBtn = document.getElementById('modal-dismiss-btn');
-    const modalInquireBtn = document.getElementById('modal-inquire-btn');
-
-    function openModal(item) {
-      modalTag.textContent = item.tag || CATEGORY_LABELS[item.category] || 'Gallery';
-      modalTitle.textContent = item.title;
-      modalDesc.textContent = item.description;
-      modalDetails.textContent = item.details || `${CATEGORY_LABELS[item.category] || 'Custom Order'} • Warring Sweets & Party Decor`;
-
-      modalThumbs.innerHTML = '';
-      modalThumbs.classList.add('hidden');
-
-      if (item.imageUrl) {
-        modalImage.src = item.imageUrl;
-        modalImage.alt = item.title;
-        modalImageWrap.classList.remove('hidden');
-
-        if (Array.isArray(item.images) && item.images.length > 1) {
-          item.images.forEach((entry, idx) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.textContent = entry.label;
-            btn.className = idx === 0
-              ? 'px-3.5 py-1.5 rounded-full text-xs font-bold border-2 border-cocoa bg-purple text-white transition-all'
-              : 'px-3.5 py-1.5 rounded-full text-xs font-bold border-2 border-cocoa bg-mint-soft text-cocoa hover:bg-mint transition-all';
-            btn.addEventListener('click', () => {
-              modalImage.src = entry.src;
-              Array.from(modalThumbs.children).forEach((child) => {
-                child.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border-2 border-cocoa bg-mint-soft text-cocoa hover:bg-mint transition-all';
-              });
-              btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold border-2 border-cocoa bg-purple text-white transition-all';
-            });
-            modalThumbs.appendChild(btn);
-          });
-          modalThumbs.classList.remove('hidden');
-        }
-      } else {
-        modalImageWrap.classList.add('hidden');
-        modalImage.src = '';
-      }
-
-      modal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      modal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    modalCloseBtn.addEventListener('click', closeModal);
-    modalDismissBtn.addEventListener('click', closeModal);
-    modalInquireBtn.addEventListener('click', () => {
-      document.getElementById('details').value = `I'd love to inquire about something similar to "${modalTitle.textContent}". `;
-      closeModal();
-    });
-    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
-    });
-
-    // Book This Package -> Pre-fill Dropdown & Scroll to Form
-    const packageSelect = document.getElementById('selected-package');
-    document.querySelectorAll('.select-package-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        packageSelect.value = btn.dataset.package;
-        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-        packageSelect.focus({ preventScroll: true });
-      });
-    });
-
-    // Copy Business Email
-    const copyBtn = document.getElementById('copy-email-btn');
-    const copyText = document.getElementById('copy-email-text');
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(BUSINESS_EMAIL);
-        copyText.textContent = 'Copied!';
-        setTimeout(() => (copyText.textContent = 'Copy Email'), 2200);
-      } catch {
-        copyText.textContent = BUSINESS_EMAIL;
-      }
-    });
-
-    // Inquiry Form -> Cloudflare Worker (/api/inquiry) with seamless FormSubmit backup during transition
-    const inquiryForm = document.getElementById('inquiry-form');
-    const formFeedback = document.getElementById('form-feedback');
-    const submitBtn = document.getElementById('submit-btn');
-
-    function showFeedback(message, isError = false) {
-      formFeedback.textContent = message;
-      formFeedback.className = isError
-        ? 'rounded-2xl p-4 text-sm font-bold bg-red-50 border-2 border-red-400 text-red-800'
-        : 'rounded-2xl p-4 text-sm font-bold bg-mint-soft border-2 border-mint-deep text-cocoa';
-      formFeedback.classList.remove('hidden');
-    }
-
-    inquiryForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const honey = inquiryForm.querySelector('input[name="_honey"]');
-      if (honey && honey.value) return;
-
-      const payload = {
-        name: document.getElementById('name').value.trim(),
-        email: document.getElementById('email').value.trim(),
-        phone: document.getElementById('phone').value.trim() || 'Not provided',
-        eventDate: document.getElementById('event-date').value,
-        guestCount: document.getElementById('guest-count').value || 'Not specified',
-        selectedPackage: document.getElementById('selected-package').value,
-        details: document.getElementById('details').value.trim(),
-      };
-
-      if (!payload.name || !payload.email || !payload.eventDate || !payload.details) {
-        showFeedback('Please fill out your name, email address, event date, and event details.', true);
-        return;
-      }
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
-        showFeedback('Please enter a valid email address so we can reply to your request.', true);
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending Request...';
-
-      try {
-        let emailedByWorker = false;
-        if (window.location.protocol.startsWith('http')) {
-          const workerRes = await fetch('/api/inquiry', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          });
-          if (workerRes.ok) {
-            const data = await workerRes.json();
-            emailedByWorker = Boolean(data.emailed);
-          }
-        }
-
-        // If RESEND_API_KEY isn't configured on Cloudflare yet, also notify via FormSubmit so zero emails are missed
-        if (!emailedByWorker && window.location.protocol.startsWith('http')) {
-          await fetch(`https://formsubmit.co/ajax/${BUSINESS_EMAIL}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({
-              Name: payload.name,
-              Email: payload.email,
-              _replyto: payload.email,
-              Phone: payload.phone,
-              'Event Date': payload.eventDate,
-              'Guest Count': payload.guestCount,
-              'Service / Package': payload.selectedPackage,
-              'Theme / Details': payload.details,
-              _subject: `New Inquiry from ${payload.name} — ${payload.selectedPackage} (${payload.eventDate})`,
-              _template: 'table',
-              _captcha: 'false',
-            }),
-          });
-        }
-
-        showFeedback(`Thank you, ${payload.name}! Your request for "${payload.selectedPackage}" on ${payload.eventDate} has been sent. We'll reply to ${payload.email} soon!`);
-        inquiryForm.reset();
-      } catch {
-        showFeedback(`We couldn't submit automatically — please email us directly at ${BUSINESS_EMAIL}.`, true);
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Send Service Request';
-      }
-    });
-
-    // Top scroll progress bar
-    const scrollBar = document.getElementById('scrollBar');
-    function updateScrollBar() {
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      scrollBar.style.width = max > 0 ? `${(h.scrollTop / max) * 100}%` : '0%';
-    }
-    window.addEventListener('scroll', updateScrollBar, { passive: true });
-    updateScrollBar();
-
-    // Tasteful scroll-reveal animations with subtle stagger (matching Warring Digital Solutions)
-    const revealTargets = document.querySelectorAll('.reveal-target');
-    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      revealTargets.forEach((el) => {
-        el.classList.add('reveal');
-        const siblingIndex = Array.from(el.parentElement?.children || []).indexOf(el);
-        el.style.transitionDelay = `${Math.min(Math.max(siblingIndex, 0) * 70, 260)}ms`;
-      });
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            io.unobserve(entry.target);
+            showToast('Photo removed.');
+            await loadPhotos();
           }
         });
-      }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-      revealTargets.forEach((el) => io.observe(el));
+      });
     }
 
-    loadGallery();
+    async function loadInquiries() {
+      const res = await fetch('/api/admin/inquiries', {
+        headers: { Authorization: `Bearer ${getToken()}` },
+      });
+      if (res.status === 401) {
+        sessionStorage.removeItem(TOKEN_KEY);
+        setSignedIn(false);
+        return;
+      }
+      const data = await res.json();
+      const inquiries = Array.isArray(data.inquiries) ? data.inquiries : [];
+      document.getElementById('inquiry-count').textContent = inquiries.length;
+      const list = document.getElementById('inquiries-list');
+      list.innerHTML = '';
+
+      if (inquiries.length === 0) {
+        list.innerHTML = '<p class="text-sm text-cocoa-light text-center py-8">No inquiries yet.</p>';
+        return;
+      }
+
+      inquiries.forEach((inq) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border-2 border-cocoa bg-vanilla p-5 space-y-2';
+        const dateStr = new Date(inq.createdAt).toLocaleString();
+        const replyHref = `mailto:${encodeURIComponent(inq.email)}?subject=${encodeURIComponent(`Re: Warring Sweets Inquiry (${inq.eventDate})`)}`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-serif text-lg font-bold text-cocoa">${inq.name}</span>
+              <span class="ml-2 text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-soft text-purple-deep">${inq.selectedPackage}</span>
+            </div>
+            <span class="text-xs text-cocoa-light">${dateStr}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-cocoa">
+            <strong>Event Date:</strong> ${inq.eventDate} &bull;
+            <strong>Guests:</strong> ${inq.guestCount} &bull;
+            <strong>Phone:</strong> ${inq.phone} &bull;
+            <strong>Email:</strong> ${inq.email}
+          </p>
+          <p class="text-sm bg-white rounded-xl p-3 border border-cocoa/15 whitespace-pre-wrap">${inq.details}</p>
+          <div class="flex items-center gap-2 pt-2">
+            <a href="${replyHref}" class="px-4 py-1.5 rounded-full bg-purple text-white text-xs font-bold border border-cocoa hover:bg-purple-deep">Reply via Email</a>
+            <button type="button" data-del-inq="${inq.id}" class="px-3 py-1.5 rounded-full bg-white text-red-700 border border-red-300 text-xs font-bold hover:bg-red-50">Archive / Delete</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      list.querySelectorAll('[data-del-inq]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Delete this inquiry?')) return;
+          await fetch(`/api/admin/inquiries/${encodeURIComponent(btn.dataset.delInq)}`, {
+            method: 'DELETE',
+            headers: { Authorization: `Bearer ${getToken()}` },
+          });
+          showToast('Inquiry deleted.');
+          await loadInquiries();
+        });
+      });
+    }
+
+    document.getElementById('refresh-photos-btn').addEventListener('click', loadPhotos);
+    document.getElementById('refresh-inquiries-btn').addEventListener('click', loadInquiries);
+
+    if (getToken()) {
+      setSignedIn(true);
+    }
   </script>
 </body>
 </html>
