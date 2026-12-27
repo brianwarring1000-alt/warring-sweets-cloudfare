@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Portal | Warring Sweets and Party Decor</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="/images/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vanilla: '#FDF6EC',
+            'vanilla-dark': '#F2E4CE',
+            cocoa: '#5C4033',
+            'cocoa-dark': '#432D23',
+            'cocoa-light': '#7A5A4A',
+            mint: '#99D1A3',
+            'mint-deep': '#6BB378',
+            'mint-soft': '#DCF2E0',
+            purple: '#D300F6',
+            'purple-deep': '#9E00BA',
+            'purple-soft': '#F8DCFE',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            body: ['"Lora"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-vanilla text-cocoa font-body min-h-screen antialiased">
+
+  <!-- Top Bar -->
+  <header class="bg-cocoa text-vanilla border-b-4 border-mint shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-white p-0.5 border-2 border-mint overflow-hidden shrink-0">
+          <img src="/images/logo.png" alt="Logo" class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <h1 class="font-serif text-lg sm:text-xl font-bold leading-tight">Owner Photo &amp; Inquiry Portal</h1>
+          <p class="text-xs text-mint">Warring Sweets and Party Decor</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/" class="px-4 py-2 rounded-full bg-mint text-cocoa text-xs sm:text-sm font-bold hover:bg-vanilla transition-colors">
+          View Live Site
+        </a>
+        <button id="logout-btn" type="button" class="hidden px-4 py-2 rounded-full bg-cocoa-dark border border-vanilla/40 text-vanilla text-xs sm:text-sm font-bold hover:bg-purple transition-colors">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-5 py-3 rounded-2xl bg-cocoa text-vanilla font-bold text-sm border-2 border-mint shadow-xl"></div>
+
+  <main class="max-w-5xl mx-auto px-4 py-10">
+    <!-- LOGIN CARD -->
+    <section id="login-view" class="max-w-md mx-auto bg-white rounded-3xl border-4 border-cocoa p-8 shadow-xl">
+      <h2 class="font-serif text-2xl font-extrabold text-cocoa mb-2">Owner Sign In</h2>
+      <p class="text-sm text-cocoa-light mb-6">
+        Enter your owner password to upload cake &amp; decor photos or view customer inquiries.
+      </p>
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="admin-password" class="block text-sm font-bold mb-1.5">Owner Password</label>
+          <input
+            id="admin-password"
+            type="password"
+            required
+            placeholder="Enter ADMIN_PASSWORD"
+            class="w-full px-4 py-3 rounded-xl bg-vanilla border-2 border-cocoa/30 focus:outline-none focus:border-purple"
+          />
+        </div>
+        <p id="login-error" class="hidden text-sm font-bold text-red-700 bg-red-50 border border-red-300 rounded-xl p-3"></p>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-purple text-white font-extrabold border-2 border-cocoa hover:bg-purple-deep transition-all">
+          Unlock Portal
+        </button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboard-view" class="hidden space-y-8">
+      <!-- Main Tabs -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" data-main-tab="photos" class="main-tab-btn px-6 py-2.5 rounded-full font-bold text-sm border-2 border-cocoa bg-purple text-white">
+          Gallery Photos
+        </button>
+        <button type="button" data-main-tab="inquiries" class="main-tab-btn px-6 py-2.5 rounded-full font-bold text-sm border-2 border-cocoa bg-mint-soft text-cocoa hover:bg-mint">
+          Customer Inquiries <span id="inquiry-count" class="ml-1 px-2 py-0.5 rounded-full bg-cocoa text-vanilla text-xs">0</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: PHOTO MANAGER -->
+      <div id="tab-photos" class="space-y-8">
+        <!-- Category Selector -->
+        <div class="bg-white rounded-3xl border-4 border-cocoa p-6 sm:p-8 shadow-lg space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif text-2xl font-extrabold text-cocoa">Drop Photos Into a Category</h2>
+              <p class="text-sm text-cocoa-light">Photos are automatically resized for fast loading and go live immediately.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-cat="sweets" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-cocoa bg-purple text-white">
+                🧁 Cakes &amp; Sweets
+              </button>
+              <button type="button" data-cat="decor" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-cocoa bg-mint-soft text-cocoa hover:bg-mint">
+                🎈 Party Decor
+              </button>
+              <button type="button" data-cat="setups" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-cocoa bg-mint-soft text-cocoa hover:bg-mint">
+                🎉 Full Setups
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional Caption Fields -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="upload-title" class="block text-xs font-bold uppercase tracking-wider text-cocoa-light mb-1">Photo Title (optional)</label>
+              <input id="upload-title" type="text" placeholder="e.g., Princess 3rd Birthday Cake" class="w-full px-4 py-2.5 rounded-xl bg-vanilla border-2 border-cocoa/25 text-sm focus:outline-none focus:border-purple" />
+            </div>
+            <div>
+              <label for="upload-badge" class="block text-xs font-bold uppercase tracking-wider text-cocoa-light mb-1">Corner Badge (optional)</label>
+              <input id="upload-badge" type="text" placeholder="e.g., Custom Cake or Balloon Arch" class="w-full px-4 py-2.5 rounded-xl bg-vanilla border-2 border-cocoa/25 text-sm focus:outline-none focus:border-purple" />
+            </div>
+          </div>
+          <div>
+            <label for="upload-desc" class="block text-xs font-bold uppercase tracking-wider text-cocoa-light mb-1">Short Description (optional)</label>
+            <input id="upload-desc" type="text" placeholder="e.g., Two-layer vanilla cake with hand-piped frosting and custom toppers." class="w-full px-4 py-2.5 rounded-xl bg-vanilla border-2 border-cocoa/25 text-sm focus:outline-none focus:border-purple" />
+          </div>
+
+          <!-- Drag & Drop Zone -->
+          <div
+            id="drop-zone"
+            class="relative rounded-3xl border-4 border-dashed border-purple/50 bg-vanilla hover:bg-mint-soft/50 transition-colors p-8 sm:p-12 text-center cursor-pointer"
+          >
+            <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple class="hidden" />
+            <div class="text-4xl mb-2">📸</div>
+            <p class="font-serif text-xl font-bold text-cocoa mb-1">
+              Drop photos here for <span id="drop-cat-label" class="text-purple-deep">Cakes &amp; Sweets</span>
+            </p>
+            <p class="text-xs sm:text-sm text-cocoa-light mb-4">
+              Or tap to pick one or multiple photos from your phone or computer (JPG, PNG, WebP).
+            </p>
+            <span class="inline-block px-6 py-2.5 rounded-full bg-purple text-white text-sm font-bold border-2 border-cocoa shadow-sm">
+              Choose Photos
+            </span>
+            <p id="upload-status" class="hidden mt-4 text-sm font-bold text-purple-deep"></p>
+          </div>
+        </div>
+
+        <!-- Current Photos in Active Category -->
+        <div class="bg-white rounded-3xl border-4 border-cocoa p-6 sm:p-8 shadow-lg">
+          <div class="flex items-center justify-between gap-4 mb-6">
+            <div>
+              <h3 class="font-serif text-2xl font-extrabold text-cocoa">
+                Uploaded Photos: <span id="list-cat-label" class="text-purple-deep">Cakes &amp; Sweets</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-cocoa-light">Use arrows to change the scroll order on the live website.</p>
+            </div>
+            <button id="refresh-photos-btn" type="button" class="px-4 py-2 rounded-full bg-mint-soft border-2 border-cocoa text-xs font-bold hover:bg-mint">
+              Refresh
+            </button>
+          </div>
+          <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: INQUIRIES -->
+      <div id="tab-inquiries" class="hidden bg-white rounded-3xl border-4 border-cocoa p-6 sm:p-8 shadow-lg">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-serif text-2xl font-extrabold text-cocoa">Customer Inquiries</h2>
+            <p class="text-sm text-cocoa-light">Every contact form submission is backed up here automatically.</p>
+          </div>
+          <button id="refresh-inquiries-btn" type="button" class="px-4 py-2 rounded-full bg-mint-soft border-2 border-cocoa text-xs font-bold hover:bg-mint">
+            Refresh
+          </button>
+        </div>
+        <div id="inquiries-list" class="space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TOKEN_KEY = 'warring_admin_token';
+    const CAT_LABELS = {
+      sweets: 'Cakes & Sweets',
+      decor: 'Party Decor',
+      setups: 'Full Setups',
+    };
+
+    let activeCategory = 'sweets';
+    let allItems = [];
+
+    const loginView = document.getElementById('login-view');
+    const dashboardView = document.getElementById('dashboard-view');
+    const logoutBtn = document.getElementById('logout-btn');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      clearTimeout(toastEl._t);
+      toastEl._t = setTimeout(() => toastEl.classList.add('hidden'), 3000);
+    }
+
+    function getToken() {
+      return sessionStorage.getItem(TOKEN_KEY) || '';
+    }
+
+    function setSignedIn(signedIn) {
+      loginView.classList.toggle('hidden', signedIn);
+      dashboardView.classList.toggle('hidden', !signedIn);
+      logoutBtn.classList.toggle('hidden', !signedIn);
+      if (signedIn) {
+        loadPhotos();
+        loadInquiries();
+      }
+    }
+
+    // Resize & compress large phone photos client-side before upload (max 1600px)
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        if (file.type === 'image/gif' || file.size < 350 * 1024) {
+          resolve(file);
+          return;
+        }
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const maxDim = 1600;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) return resolve(file);
+              const base = file.name.replace(/\.[^.]+$/, '');
+              resolve(new File([blob], `${base}.jpg`, { type: 'image/jpeg' }));
+            },
+            'image/jpeg',
+            0.86
+          );
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(file);
+        };
+        img.src = url;
+      });
+    }
+
+    // Login
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('login-error');
+      errEl.classList.add('hidden');
+      const password = document.getElementById('admin-password').value;
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Login failed');
+        sessionStorage.setItem(TOKEN_KEY, data.token);
+        document.getElementById('admin-password').value = '';
+        setSignedIn(true);
+        showToast('Welcome back!');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      sessionStorage.removeItem(TOKEN_KEY);
+      setSignedIn(false);
+    });
+
+    // Main Tabs
+    document.querySelectorAll('.main-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.mainTab;
+        document.querySelectorAll('.main-tab-btn').forEach((b) => {
+          b.className = 'main-tab-btn px-6 py-2.5 rounded-full font-bold text-sm border-2 border-cocoa bg-mint-soft text-cocoa hover:bg-mint';
+        });
+        btn.className = 'main-tab-btn px-6 py-2.5 rounded-full font-bold text-sm border-2 border-cocoa bg-purple text-white';
+        document.getElementById('tab-photos').classList.toggle('hidden', tab !== 'photos');
+        document.getElementById('tab-inquiries').classList.toggle('hidden', tab !== 'inquiries');
+      });
+    });
+
+    // Category Tabs
+    document.querySelectorAll('.cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach((b) => {
+          b.className = 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-cocoa bg-mint-soft text-cocoa hover:bg-mint';
+        });
+        btn.className = 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-cocoa bg-purple text-white';
+        document.getElementById('drop-cat-label').textContent = CAT_LABELS[activeCategory];
+        document.getElementById('list-cat-label').textContent = CAT_LABELS[activeCategory];
+        renderPhotoGrid();
+      });
+    });
+
+    // Drag & Drop + File Picker
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const uploadStatus = document.getElementById('upload-status');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('bg-purple-soft/60', 'border-purple');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('bg-purple-soft/60', 'border-purple');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('bg-purple-soft/60', 'border-purple');
+      if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files?.length) handleFiles(fileInput.files);
+      fileInput.value = '';
+    });
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList);
+      const titleInput = document.getElementById('upload-title');
+      const badgeInput = document.getElementById('upload-badge');
+      const descInput = document.getElementById('upload-desc');
+
+      uploadStatus.classList.remove('hidden');
+      let uploadedCount = 0;
+
+      for (let i = 0; i < files.length; i++) {
+        uploadStatus.textContent = `Uploading photo ${i + 1} of ${files.length}...`;
+        const compressed = await compressImage(files[i]);
+        const fd = new FormData();
+        fd.append('file', compressed);
+        fd.append('category', activeCategory);
+        fd.append('title', titleInput.value.trim());
+        fd.append('badge', badgeInput.value.trim());
+        fd.append('description', descInput.value.trim());
+
+        const res = await fetch('/api/admin/upload', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${getToken()}` },
+          body: fd,
+        });
+        const data = await res.json();
+        if (res.status === 401) {
+          sessionStorage.removeItem(TOKEN_KEY);
+          setSignedIn(false);
+          return;
+        }
+        if (!res.ok) {
+          showToast(data.error || 'Upload failed');
+          continue;
+        }
+        uploadedCount++;
+      }
+
+      uploadStatus.classList.add('hidden');
+      if (uploadedCount > 0) {
+        titleInput.value = '';
+        badgeInput.value = '';
+        descInput.value = '';
+        showToast(`Uploaded ${uploadedCount} photo${uploadedCount > 1 ? 's' : ''} to ${CAT_LABELS[activeCategory]}!`);
+        await loadPhotos();
+      }
+    }
+
+    async function loadPhotos() {
+      const res = await fetch('/api/gallery');
+      const data = await res.json();
+      allItems = Array.isArray(data.items) ? data.items : [];
+      renderPhotoGrid();
+    }
+
+    function renderPhotoGrid() {
+      const grid = document.getElementById('photo-grid');
+      const items = allItems.filter((item) => item.category === activeCategory);
+      grid.innerHTML = '';
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-vanilla border-2 border-dashed border-cocoa/30 p-8 text-center text-sm text-cocoa-light">
+            No extra uploaded photos in <strong>${CAT_LABELS[activeCategory]}</strong> yet. Drop a photo above to add one!<br/>
+            <span class="text-xs">(New photos you drop here automatically appear first in the ${CAT_LABELS[activeCategory]} carousel, ahead of your built-in showcase photos.)</span>
+          </div>
+        `;
+        return;
+      }
+
+      items.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border-2 border-cocoa bg-vanilla overflow-hidden flex flex-col';
+        card.innerHTML = `
+          <div class="h-48 bg-cocoa/10 overflow-hidden relative">
+            <img src="${item.imageUrl}" alt="${item.title}" class="w-full h-full object-cover" />
+            <span class="absolute bottom-2 left-2 text-[11px] font-bold bg-cocoa/85 text-vanilla px-2.5 py-0.5 rounded-full">${item.badge || ''}</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <h4 class="font-serif font-bold text-cocoa text-base mb-1">${item.title}</h4>
+            <p class="text-xs text-cocoa-light mb-4 flex-1">${item.description || ''}</p>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-cocoa/15">
+              <div class="flex gap-1.5">
+                <button type="button" data-move-left="${item.id}" ${idx === 0 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-white border border-cocoa text-xs font-bold disabled:opacity-35 hover:bg-mint">←</button>
+                <button type="button" data-move-right="${item.id}" ${idx === items.length - 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-white border border-cocoa text-xs font-bold disabled:opacity-35 hover:bg-mint">→</button>
+              </div>
+              <button type="button" data-delete-item="${item.id}" class="px-3 py-1 rounded-lg bg-red-50 border border-red-400 text-red-700 text-xs font-bold hover:bg-red-100">Delete</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('[data-move-left], [data-move-right]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const isLeft = btn.hasAttribute('data-move-left');
+          const id = btn.getAttribute(isLeft ? 'data-move-left' : 'data-move-right');
+          const orderedIds = items.map((i) => i.id);
+          const pos = orderedIds.indexOf(id);
+          const swap = isLeft ? pos - 1 : pos + 1;
+          if (swap < 0 || swap >= orderedIds.length) return;
+          [orderedIds[pos], orderedIds[swap]] = [orderedIds[swap], orderedIds[pos]];
+
+          await fetch('/api/admin/reorder', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${getToken()}`,
+            },
+            body: JSON.stringify({ category: activeCategory, orderedIds }),
+          });
+          showToast('Order updated!');
+          await loadPhotos();
+        });
+      });
+
+      grid.querySelectorAll('[data-delete-item]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Remove this photo from the live gallery?')) return;
+          const id = btn.dataset.deleteItem;
+          const res = await fetch(`/api/admin/item/${encodeURIComponent(id)}`, {
+            method: 'DELETE',
+            headers: { Authorization: `Bearer ${getToken()}` },
+          });
+          if (res.ok) {
+            showToast('Photo removed.');
+            await loadPhotos();
+          }
+        });
+      });
+    }
+
+    async function loadInquiries() {
+      const res = await fetch('/api/admin/inquiries', {
+        headers: { Authorization: `Bearer ${getToken()}` },
+      });
+      if (res.status === 401) {
+        sessionStorage.removeItem(TOKEN_KEY);
+        setSignedIn(false);
+        return;
+      }
+      const data = await res.json();
+      const inquiries = Array.isArray(data.inquiries) ? data.inquiries : [];
+      document.getElementById('inquiry-count').textContent = inquiries.length;
+      const list = document.getElementById('inquiries-list');
+      list.innerHTML = '';
+
+      if (inquiries.length === 0) {
+        list.innerHTML = '<p class="text-sm text-cocoa-light text-center py-8">No inquiries yet.</p>';
+        return;
+      }
+
+      inquiries.forEach((inq) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border-2 border-cocoa bg-vanilla p-5 space-y-2';
+        const dateStr = new Date(inq.createdAt).toLocaleString();
+        const replyHref = `mailto:${encodeURIComponent(inq.email)}?subject=${encodeURIComponent(`Re: Warring Sweets Inquiry (${inq.eventDate})`)}`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-serif text-lg font-bold text-cocoa">${inq.name}</span>
+              <span class="ml-2 text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-soft text-purple-deep">${inq.selectedPackage}</span>
+            </div>
+            <span class="text-xs text-cocoa-light">${dateStr}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-cocoa">
+            <strong>Event Date:</strong> ${inq.eventDate} &bull;
+            <strong>Guests:</strong> ${inq.guestCount} &bull;
+            <strong>Phone:</strong> ${inq.phone} &bull;
+            <strong>Email:</strong> ${inq.email}
+          </p>
+          <p class="text-sm bg-white rounded-xl p-3 border border-cocoa/15 whitespace-pre-wrap">${inq.details}</p>
+          <div class="flex items-center gap-2 pt-2">
+            <a href="${replyHref}" class="px-4 py-1.5 rounded-full bg-purple text-white text-xs font-bold border border-cocoa hover:bg-purple-deep">Reply via Email</a>
+            <button type="button" data-del-inq="${inq.id}" class="px-3 py-1.5 rounded-full bg-white text-red-700 border border-red-300 text-xs font-bold hover:bg-red-50">Archive / Delete</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      list.querySelectorAll('[data-del-inq]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Delete this inquiry?')) return;
+          await fetch(`/api/admin/inquiries/${encodeURIComponent(btn.dataset.delInq)}`, {
+            method: 'DELETE',
+            headers: { Authorization: `Bearer ${getToken()}` },
+          });
+          showToast('Inquiry deleted.');
+          await loadInquiries();
+        });
+      });
+    }
+
+    document.getElementById('refresh-photos-btn').addEventListener('click', loadPhotos);
+    document.getElementById('refresh-inquiries-btn').addEventListener('click', loadInquiries);
+
+    if (getToken()) {
+      setSignedIn(true);
+    }
+  </script>
+</body>
+</html>
